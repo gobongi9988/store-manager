@@ -1307,9 +1307,9 @@
   <section class="page" id="page-src">
     <details class="card srcwh" id="whBox">
       <summary>
-        <span class="whsline"><span class="hdico">🏭</span><b>도매처 7곳</b>
+        <span class="whsline"><span class="hdico">🏭</span><b>도매처 11곳</b>
           <span class="whok" id="whSumOk">오너클랜 104개 · 도매꾹 18개 · 핑크돼지도매 20개 연결</span>
-          <span class="whwait" id="whSumWait">4곳 연결 대기</span></span>
+          <span class="whwait" id="whSumWait">8곳 연결 대기</span></span>
         <span class="whsub">펼치면 도매처별 주력 품목 · 사이트 · 📩 소싱 요청</span>
         <span class="arw" aria-hidden="true">▾</span>
       </summary>
@@ -1384,6 +1384,46 @@
             <a class="whreq" href="prompt:내 스토어 관리 소싱 탭에 리얼백에서 올릴 만한 가방·잡화 찾아서 넣어줘">📩 요청</a>
           </div>
         </div>
+        <div class="whrow">
+          <div class="whmain">
+            <div class="whnm"><b>진이몰닷컴</b><span class="st wait" data-whst="진이몰닷컴">연결 대기</span></div>
+            <div class="whft">골프·등산·자전거·낚시 장갑 전문 · 스포츠·방한 잡화 할인몰</div>
+          </div>
+          <div class="whact">
+            <a class="whgo" href="https://www.jinemall.com" target="_blank" rel="noopener noreferrer">사이트</a>
+            <a class="whreq" href="prompt:내 스토어 관리 소싱 탭에 진이몰닷컴에서 올릴 만한 골프·등산 장갑 찾아서 넣어줘">📩 요청</a>
+          </div>
+        </div>
+        <div class="whrow">
+          <div class="whmain">
+            <div class="whnm"><b>도매신</b><span class="st wait" data-whst="도매신">연결 대기</span></div>
+            <div class="whft">남녀 신발·의류·가방·패션잡화 위탁 도매몰 · 1장 위탁 가능 · 배송비 3,000원</div>
+          </div>
+          <div class="whact">
+            <a class="whgo" href="https://domesin.co.kr" target="_blank" rel="noopener noreferrer">사이트</a>
+            <a class="whreq" href="prompt:내 스토어 관리 소싱 탭에 도매신에서 올릴 만한 신발·패션잡화 찾아서 넣어줘">📩 요청</a>
+          </div>
+        </div>
+        <div class="whrow">
+          <div class="whmain">
+            <div class="whnm"><b>고고비투비</b><span class="st wait" data-whst="고고비투비">연결 대기</span></div>
+            <div class="whft">건강식품·생활/위생·캠핑·소형가전 위탁 도매 · 회원 도매가 공개 · 카드결제</div>
+          </div>
+          <div class="whact">
+            <a class="whgo" href="https://gogob2b.co.kr" target="_blank" rel="noopener noreferrer">사이트</a>
+            <a class="whreq" href="prompt:내 스토어 관리 소싱 탭에 고고비투비에서 올릴 만한 생활·캠핑 상품 찾아서 넣어줘">📩 요청</a>
+          </div>
+        </div>
+        <div class="whrow">
+          <div class="whmain">
+            <div class="whnm"><b>도매토피아</b><span class="st wait" data-whst="도매토피아">연결 대기</span></div>
+            <div class="whft">생활·주방·계절·사무용품·판촉물 종합 B2B 위탁 · 3만여 종 직도매·배송대행</div>
+          </div>
+          <div class="whact">
+            <a class="whgo" href="https://www.dometopia.com" target="_blank" rel="noopener noreferrer">사이트</a>
+            <a class="whreq" href="prompt:내 스토어 관리 소싱 탭에 도매토피아에서 올릴 만한 생활·주방 상품 찾아서 넣어줘">📩 요청</a>
+          </div>
+        </div>
       </div>
     </details>
 
@@ -1422,6 +1462,10 @@
         <option value="스타일도매">스타일도매</option>
         <option value="리더스도매">리더스도매</option>
         <option value="리얼백">리얼백</option>
+        <option value="진이몰닷컴">진이몰닷컴</option>
+        <option value="도매신">도매신</option>
+        <option value="고고비투비">고고비투비</option>
+        <option value="도매토피아">도매토피아</option>
           <option value="__custom">직접 입력</option>
         </select>
         <input class="inp" id="fWhName" autocomplete="off" placeholder="도매처 이름" hidden style="margin-top:6px" />
@@ -2525,7 +2569,7 @@
   /* ══════════ 소싱 ══════════ */
   var SRCK = "store.src.", SRCXK = "store.srcx.", SRCXI = "store.srcx.ids", SRCF = "store.src.filter";
   var SRC_STEP = 24;
-  var WH7 = ["오너클랜", "도매꾹", "도매매", "핑크돼지도매", "스타일도매", "리더스도매", "리얼백"];
+  var WH7 = ["오너클랜", "도매꾹", "도매매", "핑크돼지도매", "스타일도매", "리더스도매", "리얼백", "진이몰닷컴", "도매신", "고고비투비", "도매토피아"];
   var SRC_STATUS = [
     { v:"후보",     label:"후보" },
     { v:"찜",       label:"찜⭐" },
@@ -3046,7 +3090,7 @@ var SRC_BASE = [
     var waitEl = document.getElementById("whSumWait");
     if (waitEl){
       var waitN = WH7.filter(function(w){ return !(cnt[w] || 0); }).length;
-      waitEl.textContent = waitN ? waitN + "곳 연결 대기" : "7곳 모두 연결";
+      waitEl.textContent = waitN ? waitN + "곳 연결 대기" : WH7.length + "곳 모두 연결";
     }
     var stEls = document.querySelectorAll("[data-whst]");
     for (var si = 0; si < stEls.length; si++){
