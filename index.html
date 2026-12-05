@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>내 스토어 관리 · PC</title>
-<meta name="description" content="애리의발견 소싱·상품명·마진 관리를 PC 브라우저에서 — 도매처 링크 새 탭 열기, 142건 소싱 목록, 채널별 상품명 SEO/AEO, 마진계산기 (설치·로그인 없음)" />
+<meta name="description" content="애리의발견 소싱·상품명·마진 관리를 PC 브라우저에서 — 도매처 링크 새 탭 열기, 144건 소싱 목록, 채널별 상품명 SEO/AEO, 마진계산기 (설치·로그인 없음)" />
 <style>
   :root{
     --bg:#f1f3f7; --card:#ffffff; --ink:#0f172a; --sub:#68748a; --line:#e3e7ee;
@@ -809,6 +809,29 @@
   .prow .pi b{font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
   .prow .pi.tot{margin-left:auto; text-align:right;}
   .prow .pi.tot b{color:var(--accent); font-size:14.5px;}
+  .npv{flex:0 0 auto; font-size:9px; font-weight:800; border-radius:6px; padding:2px 5px; letter-spacing:-.02em;}
+  .npv.ok{color:#fff; background:var(--good);}
+  .npv.warn{color:var(--warn); background:var(--warn-soft); border:1px solid var(--warn);}
+  .npv.no{color:var(--bad); background:var(--bad-soft); border:1px solid var(--bad);}
+  .nprow{display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:5px; padding:6px 9px;
+    border-radius:9px; border:1px dashed var(--line); font-size:10px; line-height:1.4;}
+  .nprow span{font-size:8.5px; font-weight:800; color:var(--sub);}
+  .nprow b{font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em;}
+  .nprow i{font-style:normal; color:var(--sub); font-size:9.5px; min-width:0;}
+  .nprow u{text-decoration:none; margin-left:auto; font-size:9.5px; font-weight:800; white-space:nowrap;}
+  .nprow.ok{border-color:var(--good); background:var(--good-soft);}
+  .nprow.ok b, .nprow.ok u{color:var(--good);}
+  .nprow.warn{border-color:var(--warn); background:var(--warn-soft);}
+  .nprow.warn b, .nprow.warn u{color:var(--warn);}
+  .nprow.no{border-color:var(--bad); background:var(--bad-soft);}
+  .nprow.no b, .nprow.no u{color:var(--bad);}
+  .npbar{display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;}
+  .npbar .npb{font-size:11px; font-weight:800; border-radius:8px; padding:5px 9px;}
+  .npb.ok{background:var(--good-soft); color:var(--good);}
+  .npb.warn{background:var(--warn-soft); color:var(--warn);}
+  .npb.no{background:var(--bad-soft); color:var(--bad);}
+  .nphint{margin:7px 0 0; font-size:10px; color:var(--sub); line-height:1.45; word-break:keep-all;}
+  .nphint b{color:var(--ink);}
   .stabrow{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; margin-top:8px;}
   .stab{border:1px solid var(--line); background:var(--card); border-radius:7px; padding:5px 1px;
     font-size:9.5px; font-weight:750; color:var(--sub); cursor:pointer; letter-spacing:-.05em;
@@ -1445,6 +1468,12 @@
       </div>
       <div class="frow" id="stChips" role="group" aria-label="상태 필터"></div>
       <p class="srctoast" id="srcToast" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="srcline"><b>고고비투비 판매가능 2건 · 네이버 시세 대조</b><span class="n" id="npCount"></span></div>
+      <div class="npbar" id="npBar"></div>
+      <p class="nphint">2026-12-05 네이버 가격비교(낮은 가격순·1개 기준) 실측. 최소판매가(허들)를 지키면서 네이버 최저가보다 싸게 낼 수 있는 것만 남겼습니다 — <b>✅ 판매가능</b>은 바로 올릴 수 있는 상품, <b>⚠️ 조건부</b>는 묶음 판매 때만 마진이 남는 상품. 판매 불가·마진 실효 18건은 모두 정리했습니다.</p>
     </section>
 
     <div class="srclist" id="srcList"></div>
@@ -2743,7 +2772,10 @@ var SRC_BASE = [
     {"id": "s-pink-3552", "w": "핑크돼지도매", "cat": "운동·건강", "code": "3552", "name": "여행용인슐린영양제겸용보냉케이스 약통 보냉케이스", "opt": "색상 2옵션(블랙~블루) · 옵션당 최소 1개 · 재고 1,997개", "sup": "핑크돼지도매(제이에스글로벌)", "price": 6300, "ship": 3000, "total": 9300, "stock": "재고 1,997개 · 옵션 확인", "badge": "판매가 실조회", "ret": "왕복 배송비 구매자 부담 · 7일 이내", "note": "인슐린·영양제 겸용 보냉케이스 6,300원, 정가 8,800원(마진 2,500원). 2색·재고 약 2,000개. 당뇨·건강 관리 수요와 여행 시즌 수요를 같이 잡을 수 있는 틈새 상품. / 제주·도서산간 5,000원 추가", "link": "https://www.jsdome.co.kr/goods/goods_view.php?goodsNo=3552", "o": 317, "v": 1},
     {"id": "s-pink-3612", "w": "핑크돼지도매", "cat": "패션잡화", "code": "3612", "name": "5수납여행용대용량압축파우치 다용도 캐리어 파우치 여행용 압축", "opt": "색상 4옵션(블루~그레이) · 옵션당 최소 1개 · 재고 3,994개", "sup": "핑크돼지도매(제이에스글로벌)", "price": 3900, "ship": 3000, "total": 6900, "stock": "재고 3,994개 · 옵션 확인", "badge": "판매가 실조회", "ret": "왕복 배송비 구매자 부담 · 7일 이내", "note": "5수납 대용량 압축 캐리어 파우치 3,900원, 정가 5,800원(마진 1,900원). 4색·재고 4,000개. 여행·이사 수요에 계절 영향이 적어 상시 판매용. / 제주·도서산간 5,000원 추가", "link": "https://www.jsdome.co.kr/goods/goods_view.php?goodsNo=3612", "o": 318, "v": 1},
     {"id": "s-pink-3600", "w": "핑크돼지도매", "cat": "패션잡화", "code": "3600", "name": "베이직카바스쇼퍼백 숄더백 쇼퍼백 핸드백 여자가방 보부상", "opt": "색상 4옵션(블랙~옐로우베이지) · 옵션당 최소 1개 · 재고 3,988개", "sup": "핑크돼지도매(제이에스글로벌)", "price": 7200, "ship": 3000, "total": 10200, "stock": "재고 3,988개 · 옵션 확인", "badge": "판매가 실조회", "ret": "왕복 배송비 구매자 부담 · 7일 이내", "note": "베이직 카바스 쇼퍼백 7,200원, 정가 9,800원(마진 2,600원). 4색·재고 4,000개. 데일리 보부상 가방으로 20~40대 여성 타깃, 가벼워 배송 부담 적음. / 제주·도서산간 5,000원 추가", "link": "https://www.jsdome.co.kr/goods/goods_view.php?goodsNo=3600", "o": 319, "v": 1},
-    {"id": "s-pink-3596", "w": "핑크돼지도매", "cat": "패션잡화", "code": "3596", "name": "패터닝쟈가드패턴니트비니 스트릿패션 모자 비니 니트 자카드", "opt": "색상 5옵션(블랙그레이~그레이) · 옵션당 최소 1개 · 재고 4,995개", "sup": "핑크돼지도매(제이에스글로벌)", "price": 4800, "ship": 3000, "total": 7800, "stock": "재고 4,995개 · 옵션 확인", "badge": "판매가 실조회", "ret": "왕복 배송비 구매자 부담 · 7일 이내", "note": "자가드 패턴 니트 비니 4,800원, 정가 6,800원(마진 2,000원). 5색·재고 5,000개. 겨울 스트릿 아이템으로 사진 발색이 좋아 상세·SNS 소재로 유리. / 제주·도서산간 5,000원 추가", "link": "https://www.jsdome.co.kr/goods/goods_view.php?goodsNo=3596", "o": 320, "v": 1}
+    {"id": "s-pink-3596", "w": "핑크돼지도매", "cat": "패션잡화", "code": "3596", "name": "패터닝쟈가드패턴니트비니 스트릿패션 모자 비니 니트 자카드", "opt": "색상 5옵션(블랙그레이~그레이) · 옵션당 최소 1개 · 재고 4,995개", "sup": "핑크돼지도매(제이에스글로벌)", "price": 4800, "ship": 3000, "total": 7800, "stock": "재고 4,995개 · 옵션 확인", "badge": "판매가 실조회", "ret": "왕복 배송비 구매자 부담 · 7일 이내", "note": "자가드 패턴 니트 비니 4,800원, 정가 6,800원(마진 2,000원). 5색·재고 5,000개. 겨울 스트릿 아이템으로 사진 발색이 좋아 상세·SNS 소재로 유리. / 제주·도서산간 5,000원 추가", "link": "https://www.jsdome.co.kr/goods/goods_view.php?goodsNo=3596", "o": 320, "v": 1},
+    /* ── 고고비투비 (2026-12-05 사업자회원 로그인 후 도매가·정가·최소판매가 실조회) ── */
+    {"id": "s-gogo-3016", "w": "고고비투비", "cat": "생활/건강>생활잡화", "code": "P0000EMA", "name": "제트 프리미엄 끈조절 마스크 3D", "opt": "일반두께 / 두꺼운(2mm) 선택 · 색상 선택 · 최소 1개", "sup": "고고비투비", "price": 800, "ship": 3000, "total": 3800, "stock": "판매중 (2026-12-05 확인)", "badge": "도매가 실조회 | 정가 대비 도매 62%", "ret": "7일 이내 · 왕복 배송비 구매자 부담", "note": "정가 1,290원 · 그 가격 기준 마진 490원(38%) · 배송 3,000원~ · [네이버 시세] 네이버 최저가 1,250원+배송 3,000원 — 정가 1,290원 단품 마진 490원, 배송비 때문에 묶음 판매 전용", "link": "https://gogob2b.co.kr/product/온라인판매가능-제트-프리미엄-끈조절-마스크-3d-연예인/3016/category/69/display/1/", "o": 18, "v": 1, "pt": 1290, "fl": 1290, "np": 1250, "nps": 3000, "npm": "G마켓", "rec": 1290, "vv": "warn"},
+    {"id": "s-gogo-3715", "w": "고고비투비", "cat": "생활/건강>생활잡화", "code": "P0000FMX", "name": "생활백단 매직 돌돌이 사선테이프 본품 1+1", "opt": "색상랜덤 1+1 (리필테이프 4개는 품절) · 최소 1개", "sup": "고고비투비", "price": 4800, "ship": 3000, "total": 7800, "stock": "판매중 (2026-12-05 확인)", "badge": "도매가 실조회 | 정가 대비 도매 48%", "ret": "7일 이내 · 왕복 배송비 구매자 부담", "note": "정가 9,900원 · 그 가격 기준 마진 5,100원(52%) · 배송 3,000원~ · [네이버 시세] 네이버 최저가 11,660원+배송 3,500원(11번가, 판매처 2곳뿐) — 정가 9,900원으로 팔아도 1,760원 낮아 경쟁력 있음, 마진 5,100원", "link": "https://gogob2b.co.kr/product/온라인판매가능-생활백단-매직-돌돌이-사선테이프-본품-1-1/3715/category/72/display/1/", "o": 20, "v": 1, "pt": 9900, "fl": 9900, "np": 11660, "nps": 3500, "npm": "11번가", "rec": 9900, "vv": "ok"},
   ];
 
   var srcF = { w:"전체", c:"전체", st:"전체", q:"", sort:"theme", cart:false };
@@ -3003,6 +3035,7 @@ var SRC_BASE = [
         '<span class="wbadge">' + esc(it.w) + "</span>" +
         '<span class="cbadge">' + esc(srcLeaf(it.cat)) + "</span>" +
         (it.v ? '<span class="vbadge">검증</span>' : "") +
+        (it.np ? '<span class="npv ' + (it.vv || "") + '">' + (it.vv === "ok" ? "시세 ✅" : it.vv === "warn" ? "시세 ⚠️" : "시세 ❌") + "</span>" : "") +
         '<span class="tagright">' +
           (it.code ? '<span class="codebtn" role="button" tabindex="0" title="눌러서 복사 · 길게 누르면 선택" data-copy="' + esc(it.code) + '">' + esc(it.code) + " ⧉</span>" : "") +
           '<button class="carttg' + (inCart ? " on" : "") + '" type="button" data-cart="' + esc(it.id) + '"' +
@@ -3017,6 +3050,9 @@ var SRC_BASE = [
         '<div class="pi"><span>배송비</span><b>' + (ship === 0 ? "무료" : fmt(ship)) + "</b></div>" +
         '<div class="pi tot"><span>단품 총매입가</span><b>' + fmt(total) + "원</b></div>" +
       "</div>" +
+      (it.np ? '<div class="nprow ' + (it.vv || "") + '"><span>네이버 최저가</span><b>' + fmt(it.np) + "원</b>" +
+        "<i>" + (Number(it.nps) ? "배송 " + fmt(it.nps) + "원" : "무료배송") + (it.npm ? " · " + esc(it.npm) : "") + "</i>" +
+        "<u>" + (Number(it.np) - Number(it.fl) >= 0 ? "허들보다 +" + fmt(Number(it.np) - Number(it.fl)) + "원" : "허들 대비 " + fmt(Number(it.np) - Number(it.fl)) + "원") + "</u></div>" : "") +
       '<div class="stabrow">' + stBtns + "</div>" +
       '<div class="actrow">' +
         '<button class="actbtn pri" type="button" data-act="calc" data-id="' + esc(it.id) + '">💰 마진계산</button>' +
@@ -3047,9 +3083,23 @@ var SRC_BASE = [
     return "조건에 맞는 상품이 없어요.";
   }
 
+  function npRender(){
+    var bar = document.getElementById("npBar"), cnt = document.getElementById("npCount");
+    if (!bar) return;
+    var g = srcAll().filter(function(it){ return it.w === "고고비투비" && it.np; });
+    var ok = g.filter(function(it){ return it.vv === "ok"; }).length;
+    var wn = g.filter(function(it){ return it.vv === "warn"; }).length;
+    var no = g.filter(function(it){ return it.vv === "no"; }).length;
+    bar.innerHTML = '<span class="npb ok">✅ 판매가능 ' + ok + "</span>" +
+      '<span class="npb warn">⚠️ 조건부 ' + wn + "</span>" +
+      (no ? '<span class="npb no">❌ 허들 아래 ' + no + "</span>" : "");
+    if (cnt) cnt.textContent = g.length + "건";
+  }
+
   function srcRender(){
     srcRenderChips();
     cartPaint();
+    npRender();
     var list = srcSorted(srcAll().filter(srcMatch));
     if (!srcListEl) return;
     if (!list.length){
