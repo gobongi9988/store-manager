@@ -4,7 +4,7 @@
 설치·로그인·서버가 필요 없습니다. `index.html` 한 파일로 동작합니다.
 
 - 주소(배포 후): `https://gobongi9988.github.io/store-manager/`
-- 기반: 피클 앱 미니앱 `store-manager`의 최신 화면(채널 현황·할 일, 소싱 142건·장바구니·필터, 상품명 SEO/AEO, 마진계산기)
+- 기반: 피클 앱 미니앱 `store-manager`의 최신 화면(채널 현황·할 일, 소싱 144건·장바구니·필터, 상품명 SEO/AEO, 마진계산기)
 
 ## 미니앱과 다른 점 (PC 최적화)
 
@@ -24,7 +24,7 @@
 ## 구조
 
 ```
-index.html        # 전부 여기 (CSS·JS·소싱 142건 데이터 내장)
+index.html        # 전부 여기 (CSS·JS·소싱 144건 데이터 내장)
 shot-pc.png       # 1280×800
 shot-pc-seo.png   # 상품명 탭
 shot-mobile.png   # 390×844
